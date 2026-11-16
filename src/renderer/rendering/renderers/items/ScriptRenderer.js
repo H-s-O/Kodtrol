@@ -59,8 +59,10 @@ export default class ScriptRenderer extends EventEmitter {
     this._started = false;
   }
 
-  reset() {
-    this._reloadScriptInstance();
+  reset(reloadScript = true) {
+    if (reloadScript) {
+      this._reloadScriptInstance();
+    }
 
     if (this._devices) {
       Object.values(this._devices).forEach((device) => {

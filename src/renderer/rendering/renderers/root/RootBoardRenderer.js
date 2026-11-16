@@ -259,6 +259,7 @@ export default class RootBoardRenderer extends BaseRootRenderer {
           block.outTime = null;
           block.blockPercent = null;
           block.blockPercentRef = null;
+          block.instance.reset(false);
         }
       }
 
