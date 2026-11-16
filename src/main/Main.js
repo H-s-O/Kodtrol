@@ -1,4 +1,4 @@
-import { app, powerSaveBlocker, BrowserWindow } from 'electron';
+import { app, powerSaveBlocker, BrowserWindow, session } from 'electron';
 import { set, pick } from 'lodash';
 import { basename, join } from 'path';
 
@@ -82,8 +82,8 @@ export default class Main {
 
   loadDevExtensions = () => {
     if (isDev && !Main._devExtensionsLoaded) {
-      BrowserWindow.addDevToolsExtension(join(__dirname, '..', '..', 'dev', 'extensions', 'fmkadmapgofadopljbjfkapdkoienihi', '4.7.0_0'));
-      BrowserWindow.addDevToolsExtension(join(__dirname, '..', '..', 'dev', 'extensions', 'lmhkpmbekcpmknklioeibfkpmmfibljd', '2.17.0_0'));
+      session.defaultSession.extensions.loadExtension(join(__dirname, '..', '..', 'dev', 'extensions', 'fmkadmapgofadopljbjfkapdkoienihi', '4.7.0_0'));
+      session.defaultSession.extensions.loadExtension(join(__dirname, '..', '..', 'dev', 'extensions', 'lmhkpmbekcpmknklioeibfkpmmfibljd', '2.17.0_0'));
       Main._devExtensionsLoaded = true;
     }
   }
