@@ -1,7 +1,8 @@
 # Kodtrol
 ![Kodtrol screenshot](screenshot.png)
-Above is a screenshot of a demo song project, [LOOK MUM NO COMPUTER - GRANDMA'S MONEY](https://youtu.be/CueEGW6SlJ0)  
-Other demos:
+
+Demo songs:
+- [LOOK MUM NO COMPUTER - GRANDMA'S MONEY](https://youtu.be/CueEGW6SlJ0)
 - [Mr.Kitty - give/take](https://youtu.be/cN45Z7AZOg0)
 - [Ladytron - The Island](https://youtu.be/ogRdrisVTpc)
   
