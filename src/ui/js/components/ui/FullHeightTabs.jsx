@@ -1,27 +1,11 @@
-import styled from 'styled-components';
-import { Tabs, Classes, Colors } from '@blueprintjs/core';
+import React from "react";
+import { Tabs } from "antd";
 
-const FullHeightTabs = styled(Tabs)`
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+const style = { height: '100%' }
+const styles = { body: { height: '100%' }, content: { height: '100%' } } // @FIXME not supported in antd 5.x
 
-  & > .${Classes.TAB_PANEL} {
-    flex-grow: 1;
-    margin-top: 10px;
-    overflow: auto;
-    position: relative;
-    ${({ withBorder }) => withBorder && `
-      border: 1px solid ${Colors.DARK_GRAY3};
-      border-radius: 2px;
-    `}
-
-    & > * {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-    }
-  }
-`
-
-export default FullHeightTabs;
+export default function FullHeightTabs(props) {
+  return (
+    <Tabs style={style} styles={styles} {...props} />
+  )
+}

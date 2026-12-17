@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { Children, useCallback, useMemo } from 'react';
 import { Tab, Button, NonIdealState, Icon, Intent } from '@blueprintjs/core';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
@@ -12,8 +12,9 @@ import { closeScriptAction, saveEditedScriptAction, focusEditedScriptAction, run
 import { ICON_SCRIPT } from '../../../common/js/constants/icons';
 import { closeWarning } from '../lib/messageBoxes';
 import { isMac } from '../../../common/js/lib/platforms';
-import { ScriptIcon } from './ui/Icons';
+import { ScriptIcon, ScriptIconRef } from './ui/Icons';
 import Placeholder from './ui/Placeholder';
+import { presetDarkPalettes } from '@ant-design/colors';
 
 const EmptyDescription = () => (
   <>
@@ -21,40 +22,6 @@ const EmptyDescription = () => (
     Double-click a script in the script browser to edit it here.
   </>
 );
-
-const StyledIcon = styled(Icon)`
-  margin-right: 3px;
-`;
-
-const StyledCloseButton = styled(Button)`
-  margin-left: 3px;
-`;
-
-const StyleFillDiv = styled.div`
-  width: 100%;
-  height: 100%;
-`;
-
-const TabLabel = ({ id, changed, scriptsNames, closeScript }) => {
-  return (
-    <>
-      <StyledIcon
-        icon={ICON_SCRIPT}
-        intent={changed ? Intent.WARNING : undefined}
-      />
-      {scriptsNames[id]}
-      <StyledCloseButton
-        small
-        minimal
-        icon="small-cross"
-        onClick={(e) => {
-          e.stopPropagation();
-          closeScript(id);
-        }}
-      />
-    </>
-  );
-}
 
 export default function ScriptsEditor() {
   const scripts = useSelector((state) => state.scripts);
@@ -80,16 +47,18 @@ export default function ScriptsEditor() {
       dispatch(runScriptAction(activeScript.id));
     }
   }, [dispatch, activeScript, lastEditor]);
-  const closeHandler = useCallback((id) => {
-    const editScript = editScripts.find((script) => script.id === id);
-    if (editScript.changed) {
-      closeWarning(`Are you sure you want to close "${scriptsNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
-        if (result) {
-          dispatch(closeScriptAction(id));
-        }
-      });
-    } else {
-      dispatch(closeScriptAction(id));
+  const tabEditHandler = useCallback((id, action) => {
+    if (action === "remove") {
+      const editScript = editScripts.find((script) => script.id === id);
+      if (editScript.changed) {
+        closeWarning(`Are you sure you want to close "${scriptsNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
+          if (result) {
+            dispatch(closeScriptAction(id));
+          }
+        });
+      } else {
+        dispatch(closeScriptAction(id));
+      }
     }
   }, [dispatch, scriptsNames, editScripts]);
   const tabChangeHandler = useCallback((id) => {
@@ -107,33 +76,27 @@ export default function ScriptsEditor() {
       {editScripts && editScripts.length ? (
         <FullHeightTabs
           id="scripts_editor"
-          selectedTabId={activeScript ? activeScript.id : undefined}
+          activeKey={activeScript ? activeScript.id : undefined}
           onChange={tabChangeHandler}
-        >
-          {editScripts.map(({ id, changed }) => (
-            <Tab
-              key={id}
-              id={id}
-              panel={(
+          size="small"
+          type="editable-card"
+          hideAdd={true}
+          animated={false}
+          // @TODO optimize items (memoize?)
+          onEdit={tabEditHandler}
+          items={
+            editScripts.map(({ id, changed }) => ({
+              key: id,
+              label: scriptsNames[id],
+              icon: <ScriptIconRef style={changed ? { color: presetDarkPalettes.yellow.primary } : undefined} />,
+              children: (
                 <ScriptEditorTab
                   id={id}
                 />
-              )}
-            >
-              <TabLabel
-                id={id}
-                changed={changed}
-                scriptsNames={scriptsNames}
-                closeScript={closeHandler}
-              />
-            </Tab>
-          ))}
-          {/* <FullHeightTabs.Expander />
-          <Button
-            small
-            icon="settings"
-          /> */}
-        </FullHeightTabs>
+              ),
+            }))
+          }
+        />
       ) : (
         <Placeholder
           icon={ScriptIcon}

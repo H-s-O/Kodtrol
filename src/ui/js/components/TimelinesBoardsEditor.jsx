@@ -14,7 +14,8 @@ import { closeBoardAction, focusEditedBoardAction, saveEditedBoardAction, runBoa
 import { closeWarning } from '../lib/messageBoxes';
 import { isMac } from '../../../common/js/lib/platforms';
 import Placeholder from './ui/Placeholder';
-import { BoardIcon, TimelineIcon } from './ui/Icons';
+import { BoardIcon, BoardIconRef, TimelineIcon, TimelineIconRef } from './ui/Icons';
+import { presetDarkPalettes } from '@ant-design/colors';
 
 const StyledDivider = styled.div`
   width: 1px;
@@ -51,29 +52,6 @@ const BoardPlaceholderDescription = () => (
   </>
 )
 
-const TabLabel = ({ id, name, icon, changed, onClose }) => {
-  const closeHandler = useCallback((e) => {
-    e.stopPropagation();
-    onClose(id)
-  }, [id, onClose]);
-
-  return (
-    <>
-      <StyledIcon
-        icon={icon}
-        intent={changed ? Intent.WARNING : undefined}
-      />
-      {name}
-      <StyledCloseButton
-        small
-        minimal
-        icon="small-cross"
-        onClick={closeHandler}
-      />
-    </>
-  );
-}
-
 export default function TimelinesBoardsEditor() {
   const editTimelines = useSelector((state) => state.editTimelines);
   const editBoards = useSelector((state) => state.editBoards);
@@ -97,30 +75,34 @@ export default function TimelinesBoardsEditor() {
   }, [editBoards]);
 
   const dispatch = useDispatch();
-  const closeTimelineHandler = useCallback((id) => {
-    const editTimeline = editTimelines.find((timeline) => timeline.id === id);
-    if (editTimeline.changed) {
-      closeWarning(`Are you sure you want to close "${timelinesNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
-        if (result) {
+  const tabEditHandler = useCallback((id, action) => {
+    if (action === "remove") {
+      const editTimeline = editTimelines.find((timeline) => timeline.id === id);
+      if (editTimeline) {
+        if (editTimeline.changed) {
+          closeWarning(`Are you sure you want to close "${timelinesNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
+            if (result) {
+              dispatch(closeTimelineAction(id));
+            }
+          })
+        } else {
           dispatch(closeTimelineAction(id));
         }
-      })
-    } else {
-      dispatch(closeTimelineAction(id));
-    }
-  }, [dispatch, timelinesNames, editTimelines]);
-  const closeBoardHandler = useCallback((id) => {
-    const editBoard = editBoards.find((board) => board.id === id);
-    if (editBoard.changed) {
-      closeWarning(`Are you sure you want to close "${boardsNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
-        if (result) {
+      }
+      const editBoard = editBoards.find((board) => board.id === id);
+      if (editBoard) {
+        if (editBoard.changed) {
+          closeWarning(`Are you sure you want to close "${boardsNames[id]}"?`, 'Unsaved changes will be lost.', (result) => {
+            if (result) {
+              dispatch(closeBoardAction(id));
+            }
+          })
+        } else {
           dispatch(closeBoardAction(id));
         }
-      })
-    } else {
-      dispatch(closeBoardAction(id));
+      }
     }
-  }, [dispatch, boardsNames, editBoards]);
+  }, [dispatch, timelinesNames, editTimelines, boardsNames, editBoards]);
   const tabChangeHandler = useCallback((id) => {
     if (editTimelines.find((timeline) => timeline.id === id)) {
       dispatch(focusEditedTimelineAction(id));
@@ -156,51 +138,37 @@ export default function TimelinesBoardsEditor() {
       {((editTimelines && editTimelines.length > 0) || (editBoards && editBoards.length > 0)) ? (
         <FullHeightTabs
           id="timelines_boards_editor"
-          selectedTabId={activeTimeline ? activeTimeline.id : activeBoard ? activeBoard.id : undefined}
+          activeKey={activeTimeline ? activeTimeline.id : activeBoard ? activeBoard.id : undefined}
           onChange={tabChangeHandler}
-        >
-          {(editTimelines && editTimelines.length > 0) && editTimelines.map(({ id, changed }) => (
-            <Tab
-              key={id}
-              id={id}
-              panel={(
+          size="small"
+          type="editable-card"
+          hideAdd={true}
+          animated={false}
+          // @TODO optimize items (memoize?)
+          onEdit={tabEditHandler}
+          items={[
+            ...(editTimelines && editTimelines.length > 0 ? editTimelines.map(({ id, changed }) => ({
+              key: id,
+              label: timelinesNames[id],
+              icon: <TimelineIconRef style={changed ? { color: presetDarkPalettes.yellow.primary } : undefined} />,
+              children: (
                 <TimelineEditorTab
                   id={id}
                 />
-              )}
-            >
-              <TabLabel
-                icon={ICON_TIMELINE}
-                id={id}
-                changed={changed}
-                name={timelinesNames[id]}
-                onClose={closeTimelineHandler}
-              />
-            </Tab>
-          ))}
-          {(editTimelines && editTimelines.length > 0 && editBoards && editBoards.length > 0) && (
-            <StyledDivider />
-          )}
-          {(editBoards && editBoards.length > 0) && editBoards.map(({ id, changed }) => (
-            <Tab
-              key={id}
-              id={id}
-              panel={(
+              )
+            })) : []),
+            ...(editBoards && editBoards.length > 0 ? editBoards.map(({ id, changed }) => ({
+              key: id,
+              label: boardsNames[id],
+              icon: <BoardIconRef style={changed ? { color: presetDarkPalettes.yellow.primary } : undefined} />,
+              children: (
                 <BoardEditorTab
                   id={id}
                 />
-              )}
-            >
-              <TabLabel
-                icon={ICON_BOARD}
-                id={id}
-                changed={changed}
-                name={boardsNames[id]}
-                onClose={closeBoardHandler}
-              />
-            </Tab>
-          ))}
-        </FullHeightTabs>
+              )
+            })) : []),
+          ]}
+        />
       ) : (
         <StyledRow>
           <Placeholder

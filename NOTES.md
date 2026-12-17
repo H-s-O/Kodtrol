@@ -1,0 +1,1 @@
+- antd Tabs are missing `styles` prop (only available from 6.x, which requires React 18)
