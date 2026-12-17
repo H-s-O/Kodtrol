@@ -48,9 +48,9 @@ export default function ItemBrowser({
       });
     }
   }, [deleteCallback, items]);
-  const nodeContextMenuHandler = useCallback(({ id, hasCaret }) => {
+  const nodeContextMenuHandler = useCallback((id) => {
     let template = [];
-    if (!hasCaret) {
+    // if (!hasCaret) {
       if (editPropsCallback) {
         template.push({
           label: `Edit ${label} properties...`,
@@ -72,16 +72,16 @@ export default function ItemBrowser({
           enabled: enableDelete,
         });
       }
-    }
+    // }
     const menu = remote.Menu.buildFromTemplate(template);
     menu.popup();
   }, [editPropsCallback, duplicateCallback, deleteCallback, enableEdit, enableDuplicate, enableDelete]);
-  const nodeDoubleClickHandler = useCallback(({ id, hasCaret }) => {
-    if (!hasCaret) {
+  const nodeDoubleClickHandler = useCallback((id) => {
+    // if (!hasCaret) {
       if (editCallback) {
         editCallback(id);
       }
-    }
+    // }
   }, [editCallback]);
 
   const treeItems = useMemo(() => {
@@ -122,7 +122,7 @@ export default function ItemBrowser({
       <ManagedTree
         items={treeItems}
         folders={treeFolders}
-        onNodeContextMenu={nodeContextMenuHandler}
+        contextClickCallback={nodeContextMenuHandler}
         onNodeDoubleClick={nodeDoubleClickHandler}
       />
     </StyledContainer>

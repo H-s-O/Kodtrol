@@ -102,28 +102,28 @@ export default function DevicesBrowser() {
     dispatch(deleteDeviceAction(id));
   }, [dispatch]);
 
-  const treeData = useMemo(() => devices.map((item) => {
-    return { key: item.id, title: item.name }
-  }), [devices])
+  // const treeData = useMemo(() => devices.map((item) => {
+  //   return { key: item.id, title: item.name }
+  // }), [devices])
 
   return (
-    <Tree
-      treeData={treeData}
-      selectable={false}
-      // onDoubleClick={(e, node) => editPropsCallback(node.key)}
-    />
-    // <ItemBrowser
-    //   label="device"
-    //   items={devices}
-    //   folders={devicesFolders}
-    //   activeItemId={runDevice}
-    //   editPropsCallback={editPropsCallback}
-    //   duplicateCallback={duplicateCallback}
-    //   deleteCallback={deleteCallback}
-    //   itemLabelComponent={DeviceLabel}
-    //   itemSecondaryLabelComponent={DeviceSecondaryLabel}
-    //   itemPropsFilter={itemPropsFilter}
-    //   enableDelete={!isContentRunning}
+    // <Tree
+    //   treeData={treeData}
+    //   selectable={false}
+    //   // onDoubleClick={(e, node) => editPropsCallback(node.key)}
     // />
+    <ItemBrowser
+      label="device"
+      items={devices}
+      folders={devicesFolders}
+      activeItemId={runDevice}
+      editPropsCallback={editPropsCallback}
+      duplicateCallback={duplicateCallback}
+      deleteCallback={deleteCallback}
+      itemLabelComponent={DeviceLabel}
+      itemSecondaryLabelComponent={DeviceSecondaryLabel}
+      itemPropsFilter={itemPropsFilter}
+      enableDelete={!isContentRunning}
+    />
   );
 }

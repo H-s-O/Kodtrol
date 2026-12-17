@@ -92,28 +92,28 @@ export default function ScriptsBrowser() {
     dispatch(deleteScriptAction(id));
   }, [dispatch]);
 
-  const treeData = useMemo(() => scripts.map((item) => {
-    return { key: item.id, title: item.name }
-  }), [scripts])
+  // const treeData = useMemo(() => scripts.map((item) => {
+  //   return { key: item.id, title: item.name }
+  // }), [scripts])
 
   return (
-    <Tree
-      treeData={treeData}
-      selectable={false}
-      onDoubleClick={(e, node) => editCallback(node.key)}
-    />
-    // <ItemBrowser
-    //   label="script"
-    //   items={scripts}
-    //   folders={scriptsFolders}
-    //   activeItemId={runScript}
-    //   editCallback={editCallback}
-    //   editPropsCallback={editPropsCallback}
-    //   duplicateCallback={duplicateCallback}
-    //   deleteCallback={deleteCallback}
-    //   itemLabelComponent={ScriptLabel}
-    //   itemSecondaryLabelComponent={ScriptSecondaryLabel}
-    //   enableDelete={!isContentRunning}
+    // <Tree
+    //   treeData={treeData}
+    //   selectable={false}
+    //   onDoubleClick={(e, node) => editCallback(node.key)}
     // />
+    <ItemBrowser
+      label="script"
+      items={scripts}
+      folders={scriptsFolders}
+      activeItemId={runScript}
+      editCallback={editCallback}
+      editPropsCallback={editPropsCallback}
+      duplicateCallback={duplicateCallback}
+      deleteCallback={deleteCallback}
+      itemLabelComponent={ScriptLabel}
+      itemSecondaryLabelComponent={ScriptSecondaryLabel}
+      enableDelete={!isContentRunning}
+    />
   );
 }
