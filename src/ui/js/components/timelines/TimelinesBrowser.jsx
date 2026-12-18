@@ -1,67 +1,17 @@
 import React, { useCallback } from 'react';
 import { useSelector, useDispatch } from "react-redux";
-import { Icon, Button, Intent } from '@blueprintjs/core';
 
-import { editTimelineAction, runTimelineAction, stopTimelineAction, deleteTimelineAction, focusEditedTimelineAction } from '../../../../common/js/store/actions/timelines';
+import {
+  editTimelineAction,
+  runTimelineAction,
+  stopTimelineAction,
+  deleteTimelineAction,
+  focusEditedTimelineAction,
+} from '../../../../common/js/store/actions/timelines';
 import ItemBrowser from '../ui/ItemBrowser';
 import { showTimelineDialogAction } from '../../../../common/js/store/actions/dialogs';
 import { DIALOG_EDIT, DIALOG_DUPLICATE } from '../../../../common/js/constants/dialogs';
 import contentRunning from '../../../../common/js/store/selectors/contentRunning';
-
-const TimelineLabel = ({ item: { name, id }, activeItemId }) => {
-  return (
-    <>
-      {name}
-      {id === activeItemId && (
-        <Icon
-          style={{ marginLeft: '3px', display: 'inline-block' }}
-          icon="asterisk"
-          intent={Intent.SUCCESS}
-        />
-      )}
-    </>
-  )
-}
-
-const TimelineSecondaryLabel = ({ item: { id }, activeItemId }) => {
-  const dispatch = useDispatch();
-  const runHandler = useCallback((e) => {
-    e.stopPropagation();
-    dispatch(runTimelineAction(id));
-  }, [dispatch, id]);
-  const stopHandler = useCallback((e) => {
-    e.stopPropagation();
-    dispatch(stopTimelineAction());
-  }, [dispatch]);
-  const doubleClickHandler = useCallback((e) => {
-    e.stopPropagation();
-  });
-
-  if (id === activeItemId) {
-    return (
-      <Button
-        small
-        minimal
-        icon="power"
-        intent={Intent.DANGER}
-        title="Deactivate timeline"
-        onClick={stopHandler}
-        onDoubleClick={doubleClickHandler}
-      />
-    )
-  }
-
-  return (
-    <Button
-      small
-      minimal
-      icon="power"
-      title="Activate timeline"
-      onClick={runHandler}
-      onDoubleClick={doubleClickHandler}
-    />
-  )
-}
 
 export default function TimelinesBrowser() {
   const timelines = useSelector((state) => state.timelines);
@@ -71,6 +21,7 @@ export default function TimelinesBrowser() {
   const isContentRunning = useSelector(contentRunning);
 
   const dispatch = useDispatch();
+
   const editCallback = useCallback((id) => {
     if (editTimelines.find((timeline) => timeline.id === id)) {
       dispatch(focusEditedTimelineAction(id));
@@ -90,6 +41,12 @@ export default function TimelinesBrowser() {
   const deleteCallback = useCallback((id) => {
     dispatch(deleteTimelineAction(id));
   }, [dispatch]);
+  const runHandler = useCallback((id) => {
+    dispatch(runTimelineAction(id));
+  }, [dispatch]);
+  const stopHandler = useCallback((id) => {
+    dispatch(stopTimelineAction());
+  }, [dispatch]);
 
   return (
     <ItemBrowser
@@ -101,8 +58,8 @@ export default function TimelinesBrowser() {
       editPropsCallback={editPropsCallback}
       duplicateCallback={duplicateCallback}
       deleteCallback={deleteCallback}
-      itemLabelComponent={TimelineLabel}
-      itemSecondaryLabelComponent={TimelineSecondaryLabel}
+      activateCallback={runHandler}
+      deactivateCallback={stopHandler}
       enableDelete={!isContentRunning}
     />
   );

@@ -1,67 +1,17 @@
 import React, { useCallback } from 'react';
 import { useSelector, useDispatch } from "react-redux";
-import { Icon, Button, Intent } from '@blueprintjs/core';
 
-import { runBoardAction, stopBoardAction, editBoardAction, deleteBoardAction, focusEditedBoardAction } from '../../../../common/js/store/actions/boards';
+import {
+  runBoardAction,
+  stopBoardAction,
+  editBoardAction,
+  deleteBoardAction,
+  focusEditedBoardAction,
+} from '../../../../common/js/store/actions/boards';
 import ItemBrowser from '../ui/ItemBrowser';
 import { showBoardDialogAction } from '../../../../common/js/store/actions/dialogs';
 import { DIALOG_EDIT, DIALOG_DUPLICATE } from '../../../../common/js/constants/dialogs';
 import contentRunning from '../../../../common/js/store/selectors/contentRunning';
-
-const BoardLabel = ({ item: { name, id }, activeItemId }) => {
-  return (
-    <>
-      {name}
-      {id === activeItemId && (
-        <Icon
-          style={{ marginLeft: '3px', display: 'inline-block' }}
-          icon="asterisk"
-          intent={Intent.SUCCESS}
-        />
-      )}
-    </>
-  )
-}
-
-const BoardSecondaryLabel = ({ item: { id }, activeItemId }) => {
-  const dispatch = useDispatch();
-  const runHandler = useCallback((e) => {
-    e.stopPropagation();
-    dispatch(runBoardAction(id));
-  }, [dispatch, id]);
-  const stopHandler = useCallback((e) => {
-    e.stopPropagation();
-    dispatch(stopBoardAction());
-  }, [dispatch]);
-  const doubleClickHandler = useCallback((e) => {
-    e.stopPropagation();
-  });
-
-  if (id === activeItemId) {
-    return (
-      <Button
-        small
-        minimal
-        icon="power"
-        intent={Intent.DANGER}
-        title="Deactivate board"
-        onClick={stopHandler}
-        onDoubleClick={doubleClickHandler}
-      />
-    )
-  }
-
-  return (
-    <Button
-      small
-      minimal
-      icon="power"
-      title="Activate board"
-      onClick={runHandler}
-      onDoubleClick={doubleClickHandler}
-    />
-  )
-}
 
 export default function BoardsBrowser() {
   const boards = useSelector((state) => state.boards);
@@ -90,6 +40,12 @@ export default function BoardsBrowser() {
   const deleteCallback = useCallback((id) => {
     dispatch(deleteBoardAction(id));
   }, [dispatch]);
+  const runHandler = useCallback((id) => {
+    dispatch(runBoardAction(id));
+  }, [dispatch]);
+  const stopHandler = useCallback((id) => {
+    dispatch(stopBoardAction());
+  }, [dispatch]);
 
   return (
     <ItemBrowser
@@ -101,8 +57,8 @@ export default function BoardsBrowser() {
       editPropsCallback={editPropsCallback}
       duplicateCallback={duplicateCallback}
       deleteCallback={deleteCallback}
-      itemLabelComponent={BoardLabel}
-      itemSecondaryLabelComponent={BoardSecondaryLabel}
+      activateCallback={runHandler}
+      deactivateCallback={stopHandler}
       enableDelete={!isContentRunning}
     />
   );

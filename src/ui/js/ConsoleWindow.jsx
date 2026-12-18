@@ -1,5 +1,4 @@
 import React, { useRef, useCallback, useEffect } from 'react';
-import { Colors } from '@blueprintjs/core';
 import styled from 'styled-components';
 import { Button, ConfigProvider, theme } from 'antd';
 import { DeleteFilled } from '@ant-design/icons';

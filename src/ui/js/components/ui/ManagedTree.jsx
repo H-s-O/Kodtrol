@@ -1,10 +1,13 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { Tree } from 'antd';
 
+const fieldNames = { title: 'name', key: 'id', children: 'children' }
+
 export default function ManagedTree({
   items = [],
   folders = [],
   contextClickCallback = undefined,
+  doubleClickCallback = undefined,
   ...otherProps
 }) {
   const initialFoldersStates = useMemo(() => folders.reduce((obj, { id, isExpanded = false }) => ({
@@ -26,7 +29,9 @@ export default function ManagedTree({
     });
   }, [foldersStates]);
   const rightClickHandler = useCallback(({ node: { key } }) => {
-    contextClickCallback?.(key)
+    if (contextClickCallback) {
+      contextClickCallback(key)
+    }
   }, [contextClickCallback]);
 
   // const contents = useMemo(() => [
@@ -44,16 +49,18 @@ export default function ManagedTree({
   //   ...items,
   // ], [folders, items, foldersStates]);
 
-  const treeData = useMemo(() => items.map((item) => {
-    console.log(item)
-    return { key: item.id, title: item.id }
-  }), [items])
-
   return (
     <Tree
-      // {...otherProps}
-      treeData={treeData}
+      {...otherProps}
+      fieldNames={fieldNames}
+      treeData={items}
+      // checkable={true}
       selectable={false}
+      showLine={true}
+      blockNode={true}
+      motion={false}
+      // draggable={true}
+      defaultExpandParent={true}
       onRightClick={rightClickHandler}
     // onNodeExpand={nodeExpandHandler}
     // onNodeCollapse={nodeCollapseHandler}

@@ -1,42 +1,29 @@
 import React, { useCallback, useMemo } from 'react';
-import { Tab, Icon, Button, Intent, NonIdealState, Colors } from '@blueprintjs/core';
-import styled from 'styled-components';
 import { useSelector, useDispatch } from 'react-redux';
 import useHotkeys from '@reecelucas/react-use-hotkeys';
+import { presetDarkPalettes } from '@ant-design/colors';
+import { Flex } from 'antd';
 
 import FullHeightCard from './ui/FullHeightCard';
 import FullHeightTabs from './ui/FullHeightTabs';
-import { ICON_TIMELINE, ICON_BOARD } from '../../../common/js/constants/icons';
 import TimelineEditorTab from './timelines/TimelineEditorTab';
 import BoardEditorTab from './boards/BoardEditorTab';
-import { closeTimelineAction, focusEditedTimelineAction, saveEditedTimelineAction, runTimelineAction } from '../../../common/js/store/actions/timelines';
-import { closeBoardAction, focusEditedBoardAction, saveEditedBoardAction, runBoardAction } from '../../../common/js/store/actions/boards';
+import {
+  closeTimelineAction,
+  focusEditedTimelineAction,
+  saveEditedTimelineAction,
+  runTimelineAction,
+} from '../../../common/js/store/actions/timelines';
+import {
+  closeBoardAction,
+  focusEditedBoardAction,
+  saveEditedBoardAction,
+  runBoardAction,
+} from '../../../common/js/store/actions/boards';
 import { closeWarning } from '../lib/messageBoxes';
 import { isMac } from '../../../common/js/lib/platforms';
 import Placeholder from './ui/Placeholder';
 import { BoardIcon, BoardIconRef, TimelineIcon, TimelineIconRef } from './ui/Icons';
-import { presetDarkPalettes } from '@ant-design/colors';
-
-const StyledDivider = styled.div`
-  width: 1px;
-  height: 75%;
-  top: 0px;
-  background: ${Colors.GRAY1};
-`;
-
-const StyledIcon = styled(Icon)`
-  margin-right: 3px;
-`;
-
-const StyledCloseButton = styled(Button)`
-  margin-left: 3px;
-`;
-
-const StyledRow = styled.div`
-  display: flex;
-  width: 100%;
-  height: 100%;
-`
 
 const TimelinePlaceholderDescription = () => (
   <>
@@ -170,7 +157,7 @@ export default function TimelinesBoardsEditor() {
           ]}
         />
       ) : (
-        <StyledRow>
+        <Flex>
           <Placeholder
             icon={TimelineIcon}
             description={<TimelinePlaceholderDescription />}
@@ -179,7 +166,7 @@ export default function TimelinesBoardsEditor() {
             icon={BoardIcon}
             description={<BoardPlaceholderDescription />}
           />
-        </StyledRow>
+        </Flex>
       )}
     </FullHeightCard>
   )

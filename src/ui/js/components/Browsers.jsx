@@ -1,8 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { NonIdealState } from '@blueprintjs/core';
-import { Tabs, Button, Space, Dropdown } from 'antd';
-import { CaretDownOutlined, DownOutlined, PlusOutlined, PlusSquareFilled } from '@ant-design/icons';
+import { Dropdown } from 'antd';
+import { DownOutlined, PlusOutlined } from '@ant-design/icons';
 
 import DeviceBrowser from './devices/DevicesBrowser';
 import FullHeightCard from './ui/FullHeightCard';
@@ -11,7 +10,6 @@ import MediasBrowser from './medias/MediasBrowser';
 import TimelinesBrowser from './timelines/TimelinesBrowser';
 import FullHeightTabs from './ui/FullHeightTabs';
 import BoardsBrowser from './boards/BoardsBrowser';
-import { ICON_DEVICE, ICON_SCRIPT, ICON_MEDIA, ICON_TIMELINE, ICON_BOARD } from '../../../common/js/constants/icons';
 import {
   showDeviceDialogAction,
   showScriptDialogAction,
@@ -101,11 +99,10 @@ export default function Browsers() {
       size="small"
       className="browsers-tabs"
     >
-      <Tabs
+      <FullHeightTabs
         id="browsers"
         activeKey={currentTabId}
         onChange={(newTabId) => setCurrentTabId(newTabId)}
-        // tabBarGutter={18}
         size='small'
         type='card'
         animated={false}

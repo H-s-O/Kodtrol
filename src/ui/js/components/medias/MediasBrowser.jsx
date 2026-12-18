@@ -8,9 +8,7 @@ import ItemBrowser from '../ui/ItemBrowser';
 import { deleteMediaAction } from '../../../../common/js/store/actions/medias';
 import contentRunning from '../../../../common/js/store/selectors/contentRunning';
 
-const itemPropsFilter = ({  name, file }) => ({ name, file })
-
-const MediaLabel = ({ item: { name, file } }) => {
+const renderDisplayName = ({ name, file }) => {
   return name ? name : basename(file);
 }
 
@@ -40,8 +38,7 @@ export default function MediasBrowser() {
       editPropsCallback={editPropsCallback}
       duplicateCallback={duplicateCallback}
       deleteCallback={deleteCallback}
-      itemLabelComponent={MediaLabel}
-      itemPropsFilter={itemPropsFilter}
+      renderDisplayName={renderDisplayName}
       enableDelete={!isContentRunning}
     />
   );

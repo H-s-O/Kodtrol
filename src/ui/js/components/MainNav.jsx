@@ -1,26 +1,25 @@
 import React, { useMemo, useCallback } from 'react';
-import styled from 'styled-components';
 import { useSelector, useDispatch } from 'react-redux';
-import { Navbar, Alignment, Intent, Classes, Icon } from '@blueprintjs/core';
-import { Card, Divider, Flex, Layout, Space, Tag, Typography, Button } from 'antd';
-import { LoginOutlined, LogoutOutlined } from '@ant-design/icons';
+import { Card, Divider, Flex, Space, Tag, Typography, Button } from 'antd';
 
 import { IO_DISCONNECTED, IO_CONNECTED, IO_ACTIVITY } from '../../../common/js/constants/io';
-// import TagGroup from './ui/TagGroup';
-import { ICON_BOARD, ICON_TIMELINE, ICON_SCRIPT, ICON_DEVICE, ICON_INPUT, ICON_OUTPUT } from '../../../common/js/constants/icons';
 import { showConfigDialogAction } from '../../../common/js/store/actions/dialogs';
 import { toggleConsoleAction } from '../../../common/js/store/actions/console';
-import { BoardIcon, ConsoleIcon, DeviceIcon, IOInputIcon, IOOutputIcon, ScriptIcon, SettingsIcon, TimelineIcon } from './ui/Icons';
+import {
+  BoardIcon,
+  ConsoleIcon,
+  DeviceIcon,
+  IOInputIcon,
+  IOOutputIcon,
+  ScriptIcon,
+  SettingsIcon,
+  TimelineIcon,
+} from './ui/Icons';
 
-const headerStyle = { padding: '0px 10px' };
 const headerTitleStyle = { margin: 0, marginRight: '1em' };
 const singleTagStyle = { marginRight: 0 };
 
-const StyledNavbar = styled(Navbar)`
-  padding: 0px 10px;
-`
-
-const getStatusColor = (status) => {
+getStatusColor = (status) => {
   switch (status) {
     case IO_DISCONNECTED: return "error"; break;
     case IO_CONNECTED: return "success"; break;
@@ -112,7 +111,6 @@ export default function MainNav() {
 
   return (
     <Card size="small">
-      {/* <Layout.Header style={headerStyle}> */}
       <Flex justify="space-between">
         <Space>
           <h3 style={headerTitleStyle}>
@@ -178,7 +176,6 @@ export default function MainNav() {
           />
         </Space>
       </Flex>
-      {/* </Layout.Header> */}
     </Card>
   );
 }

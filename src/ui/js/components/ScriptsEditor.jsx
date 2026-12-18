@@ -1,20 +1,21 @@
-import React, { Children, useCallback, useMemo } from 'react';
-import { Tab, Button, NonIdealState, Icon, Intent } from '@blueprintjs/core';
+import React, { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import styled from 'styled-components';
 import useHotkeys from '@reecelucas/react-use-hotkeys';
-import { Empty, Typography } from 'antd';
+import { presetDarkPalettes } from '@ant-design/colors';
 
 import FullHeightCard from './ui/FullHeightCard';
 import ScriptEditorTab from './scripts/ScriptEditorTab';
 import FullHeightTabs from './ui/FullHeightTabs';
-import { closeScriptAction, saveEditedScriptAction, focusEditedScriptAction, runScriptAction } from '../../../common/js/store/actions/scripts';
-import { ICON_SCRIPT } from '../../../common/js/constants/icons';
+import {
+  closeScriptAction,
+  saveEditedScriptAction,
+  focusEditedScriptAction,
+  runScriptAction,
+} from '../../../common/js/store/actions/scripts';
 import { closeWarning } from '../lib/messageBoxes';
 import { isMac } from '../../../common/js/lib/platforms';
 import { ScriptIcon, ScriptIconRef } from './ui/Icons';
 import Placeholder from './ui/Placeholder';
-import { presetDarkPalettes } from '@ant-design/colors';
 
 const EmptyDescription = () => (
   <>
