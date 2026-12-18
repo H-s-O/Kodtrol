@@ -112,7 +112,7 @@ export default function MainNav() {
   return (
     <Card size="small">
       <Flex justify="space-between">
-        <Space>
+        <Space size={0}>
           <h3 style={headerTitleStyle}>
             Kodtrol
           </h3>
@@ -144,7 +144,7 @@ export default function MainNav() {
             tooltip="No active board"
           />
         </Space>
-        <Space>
+        <Space size={0}>
           <ItemsStatuses
             items={inputs}
             statuses={ioStatus}

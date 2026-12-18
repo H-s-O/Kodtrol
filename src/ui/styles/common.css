@@ -40,3 +40,47 @@ select,
 *:focus {
   outline: none;
 }
+
+/* Horizontal Space gaps for Electron 8 (Chromium 80) */
+.ant-space-horizontal.ant-space-gap-col-small > .ant-space-item:not(:last-child) {
+  margin-right: 8px;
+}
+.ant-space-horizontal.ant-space-gap-col-middle > .ant-space-item:not(:last-child) {
+  margin-right: 16px;
+}
+.ant-space-horizontal.ant-space-gap-col-large > .ant-space-item:not(:last-child) {
+  margin-right: 24px;
+}
+
+/* Vertical Space gaps for Electron 8 (Chromium 80) */
+.ant-space-vertical.ant-space-gap-row-small > .ant-space-item:not(:last-child) {
+  margin-bottom: 8px;
+}
+.ant-space-vertical.ant-space-gap-row-middle > .ant-space-item:not(:last-child) {
+  margin-bottom: 16px;
+}
+.ant-space-vertical.ant-space-gap-row-large > .ant-space-item:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+/* Horizontal Flex (default row) gaps for Electron 8 (Chromium 80) */
+.ant-flex:not(.ant-flex-vertical).ant-flex-gap-small > *:not(:last-child) {
+  margin-right: 8px;
+}
+.ant-flex:not(.ant-flex-vertical).ant-flex-gap-middle > *:not(:last-child) {
+  margin-right: 16px;
+}
+.ant-flex:not(.ant-flex-vertical).ant-flex-gap-large > *:not(:last-child) {
+  margin-right: 24px;
+}
+
+/* Vertical Flex (vertical={true}) gaps for Electron 8 (Chromium 80) */
+.ant-flex-vertical.ant-flex-gap-small > *:not(:last-child) {
+  margin-bottom: 8px;
+}
+.ant-flex-vertical.ant-flex-gap-middle > *:not(:last-child) {
+  margin-bottom: 16px;
+}
+.ant-flex-vertical.ant-flex-gap-large > *:not(:last-child) {
+  margin-bottom: 24px;
+}

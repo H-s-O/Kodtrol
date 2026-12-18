@@ -17,7 +17,7 @@ const CustomTitle = ({
 }) => (
   <Flex justify="space-between">
     <Typography.Text ellipsis type={active ? 'success' : undefined}>{name}</Typography.Text>
-    <Space size='small'>
+    <Space size={0}>
       {tags && tags.map((tag, index) => {
         return (
           <Tag

@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
-import styled from 'styled-components';
-import { Button, ConfigProvider, theme } from 'antd';
+import { Button, ConfigProvider, Flex, Space, theme, Typography } from 'antd';
 
 import { APP_NAME } from '../../common/js/constants/app';
 import FullHeightCard from './components/ui/FullHeightCard';
@@ -8,24 +7,14 @@ import { ipcRendererSend } from './lib/ipcRenderer';
 import { TRIGGER_CREATE_PROJECT, TRIGGER_QUIT, TRIGGER_LOAD_PROJECT } from '../../common/js/constants/events';
 import AntdCompatWrapper from './AntdCompatWrapper';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-`;
-
-const StyledButtonsContainer = styled.div`
-  margin-top: 40px;
-
-  & > *:not(:last-child) {
-    margin-right: 20px;
-  }
-`;
-
-const buttonsFlexStyle = {
-  width: '66%',
+const containerStyle = {
+  height: '100%'
+}
+const subtitleStyle = {
+  margin: 0
+}
+const buttonsStyle = {
+  marginTop: '40px',
 }
 
 export default function SplashWindow() {
@@ -39,15 +28,14 @@ export default function SplashWindow() {
     ipcRendererSend(TRIGGER_QUIT);
   }, []);
 
-
   return (
     <AntdCompatWrapper>
       <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
         <FullHeightCard>
-          <StyledContainer>
-            <h1>{APP_NAME} [beta 1]</h1>
-            <h2>Scripted show control</h2>
-            <StyledButtonsContainer>
+          <Flex vertical align='center' justify='center' style={containerStyle}>
+            <Typography.Title>{APP_NAME} [beta 1]</Typography.Title>
+            <Typography.Title level={3} type='secondary' style={subtitleStyle}>Scripted show control</Typography.Title>
+            <Space size='small' align='center' style={buttonsStyle}>
               <Button
                 size="large"
                 type="primary"
@@ -68,8 +56,8 @@ export default function SplashWindow() {
               >
                 Quit
               </Button>
-            </StyledButtonsContainer>
-          </StyledContainer>
+            </Space>
+          </Flex>
         </FullHeightCard>
       </ConfigProvider>
     </AntdCompatWrapper>
