@@ -1,12 +1,14 @@
 import domready from 'domready';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import SplashWindow from './js/SplashWindow';
 
 domready(() => {
-  ReactDOM.render(
-    <SplashWindow />,
-    document.getElementById('kodtrol-ui-root'),
-  );
+  createRoot(
+    document.getElementById('kodtrol-ui-root')
+  )
+    .render(
+      <SplashWindow />
+    );
 });

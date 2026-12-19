@@ -1,3 +1,1 @@
-- antd Tabs are missing `styles` prop (only available from 6.x, which requires React 18)
-- antd Tree 5.x is missing `onDoubleClick` prop (no double click to edit items in browsers)
 - antd Space and Flex components gap require CSS fallbacks because of Chromium version in Electron 8.5.5

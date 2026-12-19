@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Dropdown } from 'antd';
+import { Button, Dropdown, Space } from 'antd';
 import { DownOutlined, PlusOutlined } from '@ant-design/icons';
 
 import DeviceBrowser from './devices/DevicesBrowser';
@@ -109,22 +109,30 @@ export default function Browsers() {
         // @TODO optimize tabBarExtraContent (memoize?)
         tabBarExtraContent={{
           right: (
-            <Dropdown.Button
-              onClick={addClickHandler}
-              size='small'
-              trigger='click'
-              icon={<DownOutlined />}
-              menu={{
-                onClick: addItemClickHandler,
-                items: [
-                  {
-                    key: 'import',
-                    label: `Import ${getTabLabel(currentTabId)}(s) from project...`
-                  }
-                ]
-              }}>
-              <PlusOutlined />
-            </Dropdown.Button>
+            <Space.Compact>
+              <Button
+                onClick={addClickHandler}
+                size='small'
+                icon={<PlusOutlined />}
+              />
+              <Dropdown
+                trigger='click'
+                menu={{
+                  onClick: addItemClickHandler,
+                  items: [
+                    {
+                      key: 'import',
+                      label: `Import ${getTabLabel(currentTabId)}(s) from project...`
+                    }
+                  ]
+                }}
+              >
+                <Button
+                  size='small'
+                  icon={<DownOutlined />}
+                />
+              </Dropdown>
+            </Space.Compact>
           )
         }}
         // @TODO optimize items (memoize?)

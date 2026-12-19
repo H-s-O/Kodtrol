@@ -2,7 +2,7 @@ import React from "react";
 import { Tabs } from "antd";
 
 const style = { height: '100%' }
-const styles = { body: { height: '100%' }, content: { height: '100%' } } // @FIXME not supported in antd 5.x
+const styles = { body: { height: '100%' }, content: { height: '100%' } }
 
 export default function FullHeightTabs(props) {
   return (

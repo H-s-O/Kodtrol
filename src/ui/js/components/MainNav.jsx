@@ -28,7 +28,7 @@ getStatusColor = (status) => {
   }
 };
 
-const ItemsStatuses = ({ items, statuses, icon, defaultText }) => {
+const ItemsStatuses = ({ items, statuses, iconLeft, iconRight, defaultText }) => {
   if (items && items.length) {
     return (
       <Space>
@@ -40,10 +40,9 @@ const ItemsStatuses = ({ items, statuses, icon, defaultText }) => {
               key={id}
               style={index === items.length - 1 ? singleTagStyle : undefined}
               color={getStatusColor(status)}
-              icon={icon}
-              bordered={false}
+              variant='filled'
             >
-              {name}
+              {iconLeft} {name} {iconRight}
             </Tag>
           );
         })}
@@ -63,7 +62,7 @@ const ItemStatus = ({ icon, itemId, itemNames, tooltip }) => {
     <Tag
       style={singleTagStyle}
       icon={icon}
-      bordered={false}
+      variant='filled'
       color={itemId ? "success" : undefined}
       title={!itemId ? tooltip : undefined}
     >
@@ -122,21 +121,21 @@ export default function MainNav() {
             itemNames={devicesNames}
             tooltip="No active device test"
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <ItemStatus
             icon={ScriptIcon}
             itemId={runScript}
             itemNames={scriptsNames}
             tooltip="No active script"
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <ItemStatus
             icon={TimelineIcon}
             itemId={runTimeline}
             itemNames={timelinesNames}
             tooltip="No active timeline"
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <ItemStatus
             icon={BoardIcon}
             itemId={runBoard}
@@ -148,17 +147,17 @@ export default function MainNav() {
           <ItemsStatuses
             items={inputs}
             statuses={ioStatus}
-            icon={IOInputIcon}
+            iconLeft={IOInputIcon}
             defaultText="No inputs"
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <ItemsStatuses
             items={outputs}
             statuses={ioStatus}
-            icon={IOOutputIcon}
+            iconRight={IOOutputIcon}
             defaultText="No outputs"
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <Button
             size="small"
             icon={ConsoleIcon}
@@ -166,9 +165,8 @@ export default function MainNav() {
             type={console ? "primary" : undefined}
             onClick={toggleConsoleClickHandler}
           />
-          <Divider type="vertical" />
+          <Divider orientation="vertical" />
           <Button
-            variant="solid"
             size="small"
             icon={SettingsIcon}
             title="Open project configuration"

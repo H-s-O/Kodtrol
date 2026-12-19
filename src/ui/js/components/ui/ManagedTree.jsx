@@ -2,6 +2,7 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { Tree } from 'antd';
 
 const fieldNames = { title: 'name', key: 'id', children: 'children' }
+const styles = { itemTitle: { cursor: "default" } }
 
 export default function ManagedTree({
   items = [],
@@ -33,6 +34,11 @@ export default function ManagedTree({
       contextClickCallback(key)
     }
   }, [contextClickCallback]);
+  const doubleClickHandler = useCallback((e, { key }) => {
+    if (doubleClickCallback) {
+      doubleClickCallback(key)
+    }
+  }, [doubleClickCallback]);
 
   // const contents = useMemo(() => [
   //   ...folders.map((folder) => {
@@ -52,6 +58,7 @@ export default function ManagedTree({
   return (
     <Tree
       {...otherProps}
+      styles={styles}
       fieldNames={fieldNames}
       treeData={items}
       // checkable={true}
@@ -62,6 +69,7 @@ export default function ManagedTree({
       // draggable={true}
       defaultExpandParent={true}
       onRightClick={rightClickHandler}
+      onDoubleClick={doubleClickHandler}
     // onNodeExpand={nodeExpandHandler}
     // onNodeCollapse={nodeCollapseHandler}
     />

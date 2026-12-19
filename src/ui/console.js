@@ -1,14 +1,16 @@
 import domready from 'domready';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import ConsoleWindow from './js/ConsoleWindow';
 
 domready(() => {
-  ReactDOM.render(
-    <ConsoleWindow />,
-    document.getElementById('kodtrol-ui-root'),
-  );
+  createRoot(
+    document.getElementById('kodtrol-ui-root')
+  )
+    .render(
+      <ConsoleWindow />
+    );
 });
 
 // Hack to disable annoying spacebar scroll behavior
